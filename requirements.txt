@@ -1,0 +1,5 @@
+flask
+pandas>=2.0
+plotly
+numpy
+scipy
