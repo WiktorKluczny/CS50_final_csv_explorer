@@ -1,0 +1,22 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>CSV To Data</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<body></body>
+  <h1>CSV Explorer</h1>
+  <h2><a href="/history">See upload history here</a></h2>
+  <form method="post" enctype="multipart/form-data">
+    <input type="file" name="file" accept=".csv" required>
+    <button>Plot</button>
+  </form>
+  <p>{{ error }}</p>
+  {{ chart | safe }}
+  {% for line in stats %}
+    <p>
+      {{ line }}
+    </p>
+  {% endfor %}
+  {{ summary | safe }}
+  {{ table | safe }}
+</body>
