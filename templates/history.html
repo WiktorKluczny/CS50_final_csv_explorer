@@ -1,0 +1,15 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>CSV To Data - history</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<h1>CSV Explorer - history</h1>
+<p><a href="/">Back to main page</a></p>
+
+<p>Here is the history of your uploaded CSV files:</p>
+
+<ul>
+{% for filename, timestamp in history_entries %}
+  <li>{{ timestamp }} - {{ filename }}</li>
+{% endfor %}
+</ul>
